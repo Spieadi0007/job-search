@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JobTracker
+
+A modern, intuitive job application tracking tool built with Next.js 16, TypeScript, Tailwind CSS, and Supabase.
+
+## Features
+
+- 🔐 Google OAuth authentication via Supabase
+- 📊 Track job applications with status updates
+- 🎨 Modern, responsive UI
+- 🚀 Built with Next.js 16 and TypeScript
+- 💾 Secure data storage with Supabase
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+ and npm
+- A Supabase account (free at [supabase.com](https://supabase.com))
+
+### Installation
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure Supabase:**
+   - Follow the detailed setup guide in [SETUP.md](./SETUP.md)
+   - Add your Supabase URL to `.env.local`
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Project Structure
+
+```
+job-app-tool/
+├── app/
+│   ├── auth/              # Authentication routes
+│   │   ├── signin/        # Sign-in page
+│   │   ├── callback/      # OAuth callback handler
+│   │   └── signout/       # Sign-out route
+│   ├── dashboard/         # Protected dashboard
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Landing page
+│   └── globals.css        # Global styles
+├── lib/
+│   └── supabase/          # Supabase client utilities
+│       ├── client.ts      # Browser client
+│       ├── server.ts      # Server client
+│       └── middleware.ts  # Auth middleware
+├── proxy.ts               # Next.js 16 proxy (auth middleware)
+└── .env.local             # Environment variables
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Authentication Flow
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. User clicks "Sign In" button
+2. Redirects to Google OAuth
+3. Google authenticates user
+4. Callback handler exchanges code for session
+5. User is redirected to dashboard
+6. Supabase automatically stores user data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Authentication:** Supabase Auth (Google OAuth)
+- **Database:** Supabase (PostgreSQL)
+- **Deployment:** Vercel (recommended)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Next Steps
 
-## Deploy on Vercel
+- [x] Set up Supabase authentication
+- [ ] Configure Google OAuth (see [SETUP.md](./SETUP.md))
+- [ ] Create database schema for job applications
+- [ ] Implement CRUD operations
+- [ ] Add filters and search
+- [ ] Set up email notifications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Troubleshooting
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you encounter issues:
+
+1. **Middleware warning:** This is expected with Next.js 16 - we use the new `proxy.ts` convention
+2. **Missing Supabase URL:** Add `NEXT_PUBLIC_SUPABASE_URL` to `.env.local`
+3. **Auth not working:** Check the [SETUP.md](./SETUP.md) troubleshooting section
+
+## Documentation
+
+- [Supabase Setup Guide](./SETUP.md) - Complete authentication setup
+- [Next.js Docs](https://nextjs.org/docs)
+- [Supabase Docs](https://supabase.com/docs)
+- [Tailwind CSS Docs](https://tailwindcss.com/docs)
+
+## License
+
+MIT
+
+---
+
+Built with ❤️ using [Claude Code](https://claude.com/claude-code)
